@@ -1,0 +1,30 @@
+/* Styles shared by every page */
+
+*,*::before,*::after {
+  box-sizing:border-box;
+}
+
+h1,h2,h3,h4,h5,h6 {
+  font-family:'PT Sans',sans-serif;
+}
+
+body {
+  transition:background-color .3s,color .3s;
+}
+
+::-webkit-scrollbar {
+  width:5px;
+}
+
+::-webkit-scrollbar-track {
+  background:transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background:#FF6B2B;
+  border-radius:99px;
+}
+
+[x-cloak] {
+  display:none!important;
+}
