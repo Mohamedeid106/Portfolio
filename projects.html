@@ -1,20 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" x-data="projects()" :class="{'dark':dark}" x-init="init()" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Projects — Mohammed Hazem Eid</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap" rel="stylesheet"/>
-  <script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{display:['PT Sans','sans-serif'],body:['DM Sans','sans-serif']},colors:{accent:'#FF6B2B','accent-light':'#FF8F5C'}}}}</script>
   <link rel="stylesheet" href="css/common.css">
 <link rel="stylesheet" href="css/projects.css">
+<link rel="stylesheet" href="css/tailwind.css">
 </head>
 <body class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-body antialiased">
 
-  <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
-    :class="scrolled?'bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md shadow-sm shadow-black/5':'bg-transparent'">
+  <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md shadow-sm shadow-black/5">
     <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
       <a href="index.html" class="font-display font-bold text-xl tracking-tight z-10">
         <span class="text-zinc-900 dark:text-white">mohammed</span><span class="text-accent">hazem</span>
@@ -27,24 +24,27 @@
         <li><a href="index.html#contact" class="nav-link text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Contact</a></li>
       </ul>
       <div class="flex items-center gap-3">
-        <button @click="dark=!dark;localStorage.setItem('theme',dark?'dark':'light')" class="w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors" :aria-label="dark?'Light mode':'Dark mode'">
-          <svg x-show="!dark" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-          <svg x-show="dark" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
-        </button>
+        <input type="checkbox" id="theme" class="sr-only" aria-label="Switch light or dark mode">
+      <label for="theme" class="theme-btn w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer" title="Switch light or dark mode">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 theme-moon" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 theme-sun" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+      </label>
         <a href="index.html#contact" class="hidden md:inline-flex items-center gap-2 btn-primary bg-accent text-white text-sm font-medium px-5 py-2 rounded-full hover:bg-accent-light transition-colors">Hire me &rarr;</a>
-        <button @click="mobileMenu=!mobileMenu" class="md:hidden w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800" aria-label="Toggle menu">
-          <svg x-show="!mobileMenu" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-          <svg x-show="mobileMenu" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
+        <a href="#menu" class="menu-open flex md:hidden w-9 h-9 items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800" aria-label="Open menu">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </a>
+      <a href="#!" class="menu-close md:hidden w-9 h-9 items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800" aria-label="Close menu">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </a>
       </div>
     </nav>
-    <div x-show="mobileMenu" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2" class="md:hidden bg-white dark:bg-zinc-950 border-t border-zinc-100 dark:border-zinc-900">
+    <div id="menu" class="mobile-menu md:hidden bg-white dark:bg-zinc-950 border-t border-zinc-100 dark:border-zinc-900">
       <ul class="flex flex-col px-6 py-4 gap-4 text-sm font-medium">
-        <li><a href="index.html#services" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Services</a></li>
+        <li><a href="index.html#services" class="block text-zinc-700 dark:text-zinc-300">Services</a></li>
         <li><a href="projects.html" class="block text-accent font-medium">Work</a></li>
-        <li><a href="index.html#about" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">About</a></li>
-        <li><a href="index.html#certificates" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Certificates</a></li>
-        <li><a href="index.html#contact" @click="mobileMenu=false" class="block text-zinc-700 dark:text-zinc-300">Contact</a></li>
+        <li><a href="index.html#about" class="block text-zinc-700 dark:text-zinc-300">About</a></li>
+        <li><a href="index.html#certificates" class="block text-zinc-700 dark:text-zinc-300">Certificates</a></li>
+        <li><a href="index.html#contact" class="block text-zinc-700 dark:text-zinc-300">Contact</a></li>
       </ul>
     </div>
   </header>
@@ -62,28 +62,37 @@
     <section class="pb-24">
       <div class="max-w-6xl mx-auto px-6">
         <div class="grid md:grid-cols-2 gap-6">
-          <template x-for="p in allProjects" :key="p.id">
-            <div>
-              <article class="project-card group h-full rounded-2xl overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 hover:border-accent transition-colors">
+          <!-- To add a project, copy one <article> block. -->
+          <article class="project-card group h-full rounded-2xl overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 hover:border-accent transition-colors">
                 <div class="p-6">
                   <div class="flex flex-wrap gap-2 mb-3">
-                    <template x-for="tag in p.tags" :key="tag">
-                      <span class="text-xs px-2.5 py-1 rounded-full bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700"
-                        x-text="tag"></span>
-                    </template>
+                    <span class="text-xs px-2.5 py-1 rounded-full bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700">Research</span>
+                    <span class="text-xs px-2.5 py-1 rounded-full bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700">EEG</span>
                   </div>
-                  <a :href="p.url" target="_blank" rel="noopener noreferrer">
-                    <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white mb-2 group-hover:text-accent transition-colors" x-text="p.title"></h3>
+                  <a href="https://drive.google.com/file/d/1A-PUO8FmCUMwUAsQGYpzkhrRVUpErmfx/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+                    <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white mb-2 group-hover:text-accent transition-colors">Detecting ADHD from EEG Signals</h3>
                   </a>
-                  <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-4" x-text="p.desc"></p>
+                  <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-4">A research paper I co-authored and presented. It won Best Poster Presentation at ISC3.</p>
                   <div class="flex items-center justify-between">
-                    <a :href="p.url" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-900 dark:text-white nav-link" x-text="p.label + ' →'"></a>
-                    <span class="text-xs text-zinc-400" x-text="p.year"></span>
+                    <a href="https://drive.google.com/file/d/1A-PUO8FmCUMwUAsQGYpzkhrRVUpErmfx/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-900 dark:text-white nav-link">View award →</a>
+                    <span class="text-xs text-zinc-400">2025</span>
                   </div>
                 </div>
-              </article>
-            </div>
-          </template>
+          </article>
+          <article class="project-card group h-full rounded-2xl overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 hover:border-accent transition-colors">
+                <div class="p-6">
+                  <div class="flex flex-wrap gap-2 mb-3">
+                    <span class="text-xs px-2.5 py-1 rounded-full bg-orange-50 dark:bg-zinc-800 text-accent border border-orange-200 dark:border-zinc-700">Code</span>
+                  </div>
+                  <a href="https://github.com/Mohamedeid106" target="_blank" rel="noopener noreferrer">
+                    <h3 class="font-display font-bold text-lg text-zinc-900 dark:text-white mb-2 group-hover:text-accent transition-colors">My GitHub</h3>
+                  </a>
+                  <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-4">Browse my repositories and see how I write code.</p>
+                  <div class="flex items-center justify-between">
+                    <a href="https://github.com/Mohamedeid106" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-900 dark:text-white nav-link">Visit GitHub →</a>
+                  </div>
+                </div>
+          </article>
         </div>
       </div>
     </section>
@@ -106,53 +115,10 @@
 
   <footer class="border-t border-zinc-100 dark:border-zinc-900">
     <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p class="text-sm text-zinc-400">&copy; <span id="year"></span> Mohammed Hazem Eid. All rights reserved.</p>
-      <p class="text-xs text-zinc-500">Built with Tailwind CSS &amp; Alpine.js</p>
+      <p class="text-sm text-zinc-400">&copy; 2026 Mohammed Hazem Eid. All rights reserved.</p>
+      <p class="text-xs text-zinc-500">Styled with Tailwind CSS</p>
     </div>
   </footer>
 
-  <script>
-    function projects() {
-      return {
-        dark: false,
-        scrolled: false,
-        mobileMenu: false,
-        
-        // To add a project, copy one entry and change its text and link.
-        allProjects: [
-          { id: 1, title: 'Detecting ADHD from EEG Signals', tags: ['Research', 'EEG'], year: '2025',
-            desc: 'A research paper I co-authored and presented. It won Best Poster Presentation at ISC3.',
-            url: 'https://drive.google.com/file/d/1A-PUO8FmCUMwUAsQGYpzkhrRVUpErmfx/view?usp=drive_link', label: 'View award' },
-          { id: 2, title: 'My GitHub', tags: ['Code'], year: '',
-            desc: 'Browse my repositories and see how I write code.',
-            url: 'https://github.com/Mohamedeid106', label: 'Visit GitHub' },
-        ],
-
-
-        init() {
-          this.dark = localStorage.getItem('theme') === 'dark'
-            || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
-
-          window.addEventListener('scroll', () => {
-            this.scrolled = window.scrollY > 20;
-          }, { passive: true });
-
-          this.$nextTick(() => {
-            const obs = new IntersectionObserver(entries => {
-              entries.forEach(e => {
-                if (e.isIntersecting) {
-                  e.target.classList.add('visible');
-                  obs.unobserve(e.target);
-                }
-              });
-            }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-            document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-          });
-        }
-      }
-    }
-
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
 </body>
 </html>

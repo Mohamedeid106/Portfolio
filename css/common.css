@@ -25,6 +25,54 @@ body {
   border-radius:99px;
 }
 
-[x-cloak] {
-  display:none!important;
+/* Fade in when the page loads */
+.reveal {
+  animation: reveal .6s cubic-bezier(.4,0,.2,1) backwards;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+.d1 { animation-delay: .08s; }
+.d2 { animation-delay: .16s; }
+.d3 { animation-delay: .24s; }
+.d4 { animation-delay: .32s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { animation: none; }
+}
+
+/* Mobile menu: opens while the address ends in #menu */
+.mobile-menu,
+.menu-close {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .mobile-menu:target { display: block; }
+  header:has(#menu:target) .menu-open { display: none; }
+  header:has(#menu:target) .menu-close { display: flex; }
+}
+
+/* Light and dark toggle */
+.theme-sun,
+html:has(#theme:checked) .theme-moon {
+  display: none;
+}
+
+html:has(#theme:checked) .theme-sun {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  .theme-moon { display: none; }
+  .theme-sun { display: block; }
+  html:has(#theme:checked) .theme-moon { display: block; }
+  html:has(#theme:checked) .theme-sun { display: none; }
+}
+
+#theme:focus-visible + label {
+  outline: 2px solid #FF6B2B;
+  outline-offset: 2px;
 }
